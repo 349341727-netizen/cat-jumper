@@ -1,9 +1,4 @@
 {
-    "image2": {
-        "data": "hwQQABAAAAAFAFAAAAAAAFUAUAAAVQAAUABQAFAFAABQAAAAUADwDwDw/wAAAC/zAB/RDwDw0fHwMiIPAB8RD/Ai8gDwIiMPHxHxAC8j8gAfHQ/wER0PAC8i8x8d8QAFLzIiIiMPAFUfEREd8QAAAPAfHfEPAFUFUPD/D1AFBQVVAAAAVQAFVQ==",
-        "mimeType": "image/x-mkcd-f4",
-        "displayName": "claw"
-    },
     "*": {
         "mimeType": "image/x-mkcd-f4",
         "dataEncoding": "base64",

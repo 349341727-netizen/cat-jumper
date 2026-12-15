@@ -4,6 +4,7 @@ namespace SpriteKind {
     export const Fireball = SpriteKind.create()
     export const weapon = SpriteKind.create()
     export const counter = SpriteKind.create()
+    export const Boss = SpriteKind.create()
 }
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Coin, function (sprite, otherSprite) {
     info.changeScoreBy(1)
@@ -310,12 +311,49 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         Hops_and_Paw.vy = -150
     }
 })
-scene.onOverlapTile(SpriteKind.Player, assets.tile`tile2`, function (sprite, location) {
-    current_level += 1
-    startLevel()
-})
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Flower, function (sprite, otherSprite) {
-    otherSprite.destroy()
+    animation.runImageAnimation(
+    otherSprite,
+    [img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . 2 2 . . . 
+        . . . . . . . . . . . 2 2 7 7 7 
+        5 . . . . . . . . 5 . 2 2 7 7 7 
+        . 5 . . 5 . . . 5 . . 2 2 7 7 7 
+        . 5 . . 5 . . . 5 . . 7 2 7 7 . 
+        . 5 . . 5 . . . 5 . . 7 7 7 . . 
+        2 2 2 7 2 2 7 2 2 2 . 7 7 7 . . 
+        2 2 7 7 2 2 7 7 2 2 . 7 2 7 7 . 
+        2 2 7 2 2 2 2 7 2 2 . 2 2 7 7 7 
+        2 2 7 2 2 2 2 7 2 2 . 2 2 7 7 7 
+        2 2 7 2 2 2 2 7 2 2 . 2 2 7 7 7 
+        2 2 7 2 2 2 2 7 2 2 . 2 2 . . . 
+        2 7 7 2 2 2 2 7 7 2 . . . . . . 
+        `,img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `],
+    500,
+    false
+    )
+    pause(500)
+    sprites.destroy(otherSprite)
     bee = sprites.create(img`
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
@@ -339,47 +377,59 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Flower, function (sprite, otherS
     [img`
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
+        . . . f . . . . . . . . f . . f 
+        . . . . . . . . . . . . . . . f 
+        f . . . . . . . . . . . . . f f 
+        f . . . . . . . . . . . . . f . 
+        f . . . . . . . . . . . . . f . 
+        f . . . . . . . . . . . . f f . 
+        f f . . . . . . . . . . . f . . 
+        . f . . . . . . . . . . f . . . 
+        . f f . . . . . . . . f . . . . 
+        . . f . . . . . . . f . . . . . 
+        . . . f f . . f f f . . . . . . 
+        . . . . f f f f . . . . . . . . 
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . f f f f f f f . . . . . 
-        . . . f 1 1 1 f 1 1 1 f . . . . 
-        . . . f 1 1 1 f 1 1 1 f . . . . 
-        . . . . . 1 1 1 1 1 . . . . . . 
-        . . . . f f f f f f f . . . . . 
-        . . . f 5 5 5 f 5 5 5 f . . . . 
-        . . . f f 5 5 f 5 5 f f . . . . 
-        . . . f 5 5 5 f 5 5 5 f . . . . 
-        . . . . f f f f f f f . . . . . 
         `,img`
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
+        . f . . . . . . . . . . . . . . 
+        . f . . f . . . . . . . . . . . 
+        . f f . . . . . . . . . f . . . 
+        . . f . . . . . . . . . . . . . 
+        . . f f . . . . . . . . . . f f 
+        . . . f f . . . . . . . . . . f 
+        . . . . f . . . . . . . . . f f 
+        . . . . . f . . . . . . . . f . 
+        . . . . . . f f . . . . . f f . 
+        . . . . . . . f f f . . . f . . 
+        . . . . . . . . . f f f f f . . 
         . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . f f f f f f f . . . . . 
-        . . . f 5 5 5 f 5 5 5 f . . . . 
-        . . . f f 5 5 f 5 5 f f . . . . 
-        . . . f 5 5 5 f 5 5 5 f . . . . 
-        . . . . f f f f f f f . . . . . 
         `],
     100,
     true
     )
-    bee.setPosition(Hops_and_Paw.x + 80, Hops_and_Paw.y - 80)
+    bee.setPosition(otherSprite.x + 0, otherSprite.y - 10)
+    bee.setStayInScreen(true)
+    bee.setBounceOnWall(true)
+    animation.runMovementAnimation(
+    bee,
+    animation.animationPresets(animation.easeUp),
+    2000,
+    false
+    )
     bee.follow(Hops_and_Paw, 50)
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Fireball, function (sprite, otherSprite) {
     info.changeLifeBy(-2)
     otherSprite.destroy()
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sprite, location) {
+    current_level += 1
+    startLevel()
 })
 function startLevel () {
     if (current_level == 0) {
@@ -388,10 +438,48 @@ function startLevel () {
         tiles.setTilemap(tilemap`level2`)
     } else if (current_level == 2) {
         tiles.setTilemap(tilemap`level1`)
+        tiles.setTilemap(tilemap`level`)
+        grinch = sprites.create(img`
+            ..............................
+            ..............................
+            ..............................
+            ..............................
+            ..............................
+            .................ffffff.......
+            ...............ff222222f......
+            .............ff222222ff1f.....
+            ............f2222222f..f......
+            ..........ff222222222ff.......
+            .........f1222222222221f......
+            ..........f11111111111f.......
+            ...........ff777fff777f.......
+            ...........f5f7f557777f.......
+            ...........f52f525777f........
+            ...........f777777f77ff.......
+            ..........fff7ffff77f12ff.....
+            .........f222f77777f12222f....
+            .........f2222fffff122222f....
+            ........f2222f2211122f2222f...
+            ........f11fff2222222fff11f...
+            ........f777ff2222222ff777f...
+            ........f777ff2222222ff777f...
+            .........fff.f1111111f.fff....
+            ............f777777777f.......
+            ...........f77777f77777f......
+            ........f.ff7777f.f7777ff.f...
+            .......f7f77777f...f77777f7f..
+            .......f7777777f...f7777777f..
+            .......fffffffff...fffffffff..
+            `, SpriteKind.Boss)
+        grinch.changeScale(3, ScaleAnchor.Middle)
+        tiles.placeOnRandomTile(grinch, assets.tile`myTile`)
+        for (let value of tiles.getTilesByType(assets.tile`myTile`)) {
+            tiles.setTileAt(null, assets.tile`transparency16`)
+        }
     } else {
         game.gameOver(true)
     }
-    tiles.placeOnRandomTile(Hops_and_Paw, assets.tile`tile6`)
+    tiles.placeOnRandomTile(Hops_and_Paw, assets.tile`transparency16`)
     for (let value of tiles.getTilesByType(assets.tile`transparency16`)) {
         tiles.setTileAt(value, assets.tile`transparency16`)
     }
@@ -406,7 +494,7 @@ function startLevel () {
     for (let value4 of sprites.allOfKind(SpriteKind.Flower)) {
         value4.destroy()
     }
-    for (let value5 of tiles.getTilesByType(assets.tile`tile4`)) {
+    for (let value5 of tiles.getTilesByType(assets.tile`transparency16`)) {
         flower = sprites.create(img`
             . . . . . . . . . . . . . . . . 
             . . . . . . . . . . . . . . . . 
@@ -587,7 +675,7 @@ function startLevel () {
         tiles.placeOnTile(flower, value5)
         tiles.setTileAt(value5, assets.tile`transparency16`)
     }
-    for (let value6 of tiles.getTilesByType(assets.tile`tile5`)) {
+    for (let value6 of tiles.getTilesByType(assets.tile`transparency16`)) {
         flower = sprites.create(img`
             . . . . . . . . . . . . . . . . 
             . . . . . . . . . . . . . . . . 
@@ -609,7 +697,7 @@ function startLevel () {
         tiles.placeOnTile(flower, value6)
         tiles.setTileAt(value6, assets.tile`transparency16`)
     }
-    for (let value7 of tiles.getTilesByType(assets.tile`tile5`)) {
+    for (let value7 of tiles.getTilesByType(assets.tile`transparency16`)) {
         fireball = sprites.create(img`
             . . . . . . . . . . . . . . . . 
             . . . . . . . . . . . . . . . . 
@@ -647,8 +735,15 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSp
         info.changeLifeBy(-1)
     }
 })
+let iciclespawn: Sprite = null
+let icicle: Sprite = null
+let presentprojectile: Sprite = null
+let Supercanecount = 0
+let Supercane: Sprite = null
+let projectilecount = 0
 let fireball: Sprite = null
 let flower: Sprite = null
+let grinch: Sprite = null
 let bee: Sprite = null
 let Candycane: Sprite = null
 let ammo = 0
@@ -927,4 +1022,263 @@ game.onUpdate(function () {
         Hops_and_Paw.image.flipX()
         Hops_and_Paw.setImage(Hops_and_Paw.image)
     }
+})
+game.onUpdateInterval(1500, function () {
+    if (grinch.x > 60) {
+        grinch.setVelocity(-10, 0)
+        if (projectilecount == 6) {
+            Supercane = sprites.createProjectileFromSprite(assets.image`claw`, grinch, -40, 0)
+            Supercanecount = 1
+            projectilecount = 0
+        } else {
+            presentprojectile = sprites.createProjectileFromSprite(img`
+                . . . . . . . . . . . . . . . . 
+                . . . . . . . . . . . . . . . . 
+                . . . . . . . . . . . . . . . . 
+                . . . 7 7 . . . . . . 7 7 . . . 
+                . . . 7 7 7 . . . . 7 7 7 . . . 
+                . . . 7 7 7 7 . . 7 7 7 7 . . . 
+                . . . 7 7 7 7 7 7 7 7 7 7 . . . 
+                . . 2 2 2 2 2 7 7 2 2 2 2 2 . . 
+                . . 2 2 2 2 7 7 7 7 2 2 2 2 . . 
+                . . . 2 2 2 7 2 2 7 2 2 2 . . . 
+                . . . 2 2 7 7 2 2 7 7 2 2 . . . 
+                . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+                . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+                . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+                . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+                . . . 2 7 7 2 2 2 2 7 7 2 . . . 
+                `, grinch, -40, 0)
+            projectilecount += 1
+        }
+    } else if (grinch.x < 60) {
+        grinch.setVelocity(10, 0)
+        if (projectilecount == 6) {
+            Supercane = sprites.createProjectileFromSprite(assets.image`claw`, grinch, -40, 0)
+            Supercanecount = 1
+            projectilecount = 0
+        } else {
+            presentprojectile = sprites.createProjectileFromSprite(img`
+                . . . . . . . . . . . . . . . . 
+                . . . . . . . . . . . . . . . . 
+                . . . . . . . . . . . . . . . . 
+                . . . 7 7 . . . . . . 7 7 . . . 
+                . . . 7 7 7 . . . . 7 7 7 . . . 
+                . . . 7 7 7 7 . . 7 7 7 7 . . . 
+                . . . 7 7 7 7 7 7 7 7 7 7 . . . 
+                . . 2 2 2 2 2 7 7 2 2 2 2 2 . . 
+                . . 2 2 2 2 7 7 7 7 2 2 2 2 . . 
+                . . . 2 2 2 7 2 2 7 2 2 2 . . . 
+                . . . 2 2 7 7 2 2 7 7 2 2 . . . 
+                . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+                . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+                . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+                . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+                . . . 2 7 7 2 2 2 2 7 7 2 . . . 
+                `, grinch, -40, 0)
+            projectilecount += 1
+        }
+    }
+})
+game.onUpdateInterval(3350, function () {
+    icicle = sprites.createProjectileFromSprite(img`
+        . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
+        1 9 1 9 8 9 9 9 9 9 9 9 9 9 1 9 
+        1 . . 9 1 9 9 8 9 9 9 9 8 9 . . 
+        . 9 . 1 9 9 9 9 9 8 1 9 9 8 1 9 
+        . . . . 9 9 9 9 9 9 9 9 9 . 9 . 
+        9 1 . . 9 8 9 9 9 9 9 9 9 . . 1 
+        . 9 . . 9 1 9 1 9 9 9 9 9 . . 9 
+        . . . . 9 9 9 9 9 8 1 9 9 . . . 
+        . . . . 9 9 9 9 9 9 9 9 9 . . . 
+        . . . . 1 1 9 9 9 9 9 9 1 . . . 
+        . . . . . 9 9 8 9 9 9 9 1 . . . 
+        . . . . . 9 8 9 9 9 9 8 . . . . 
+        . . . . . 9 1 9 9 9 9 9 . . . . 
+        . . . . . 8 9 9 9 1 9 . . . . . 
+        . . . . . 8 . 9 9 9 . . . . . . 
+        . . . . . 8 . . 9 . 8 . . . . . 
+        `, iciclespawn, 0, 50)
+    icicle.ay = 5
+})
+game.onUpdateInterval(3000, function () {
+    iciclespawn = sprites.create(img`
+        . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
+        1 9 1 9 8 9 9 9 9 9 9 9 9 9 1 9 
+        1 . . 9 1 9 9 8 9 9 9 9 8 9 . . 
+        . 9 . 1 9 9 9 9 9 8 1 9 9 8 1 9 
+        . . . . 9 9 9 9 9 9 9 9 9 . 9 . 
+        9 1 . . 9 8 9 9 9 9 9 9 9 . . 1 
+        . 9 . . 9 1 9 1 9 9 9 9 9 . . 9 
+        . . . . 9 9 9 9 9 8 1 9 9 . . . 
+        . . . . 9 9 9 9 9 9 9 9 9 . . . 
+        . . . . 1 1 9 9 9 9 9 9 1 . . . 
+        . . . . . 9 9 8 9 9 9 9 1 . . . 
+        . . . . . 9 8 9 9 9 9 8 . . . . 
+        . . . . . 9 1 9 9 9 9 9 . . . . 
+        . . . . . 8 9 9 9 1 9 . . . . . 
+        . . . . . 8 . 9 9 9 . . . . . . 
+        . . . . . 8 . . 9 . 8 . . . . . 
+        `, SpriteKind.Food)
+    iciclespawn.setFlag(SpriteFlag.AutoDestroy, true)
+    iciclespawn.setPosition(randint(0, 120), Hops_and_Paw.y - 45)
+    animation.runImageAnimation(
+    iciclespawn,
+    [img`
+        . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
+        1 9 1 9 8 9 9 9 9 9 9 9 9 9 1 9 
+        1 . . 9 1 9 9 8 9 9 9 9 8 9 . . 
+        . 9 . 1 9 9 9 9 9 8 1 9 9 8 1 9 
+        . . . . 9 9 9 9 9 9 9 9 9 . 9 . 
+        9 1 . . 9 8 9 9 9 9 9 9 9 . . 1 
+        . 9 . . 9 1 9 1 9 9 9 9 9 . . 9 
+        . . . . 9 9 9 9 9 8 1 9 9 . . . 
+        . . . . 9 9 9 9 9 9 9 9 9 . . . 
+        . . . . 1 1 9 9 9 9 9 9 1 . . . 
+        . . . . . 9 9 8 9 9 9 9 1 . . . 
+        . . . . . 9 8 9 9 9 9 8 . . . . 
+        . . . . . 9 1 9 9 9 9 9 . . . . 
+        . . . . . 8 9 9 9 1 9 . . . . . 
+        . . . . . 8 . 9 9 9 . . . . . . 
+        . . . . . 8 . . 9 . 8 . . . . . 
+        `,img`
+        . . . . 1 9 9 9 9 9 8 9 9 9 9 9 
+        . . 1 9 1 9 8 9 9 9 9 9 9 9 9 9 
+        . . 1 . . 9 1 9 9 8 9 9 9 9 8 9 
+        . . . 9 . 1 9 9 9 9 9 8 1 9 9 8 
+        . . . . . . 9 9 9 9 9 9 9 9 9 . 
+        . . 9 1 . . 9 8 9 9 9 9 9 9 9 . 
+        . . . 9 . . 9 1 9 1 9 9 9 9 9 . 
+        . . . . . . 9 9 9 9 9 8 1 9 9 . 
+        . . . . . . 9 9 9 9 9 9 9 9 9 . 
+        . . . . . . 1 1 9 9 9 9 9 9 1 . 
+        . . . . . . . 9 9 8 9 9 9 9 1 . 
+        . . . . . . . 9 8 9 9 9 9 8 . . 
+        . . . . . . . 9 1 9 9 9 9 9 . . 
+        . . . . . . . 8 9 9 9 1 9 . . . 
+        . . . . . . . 8 . 9 9 9 . . . . 
+        . . . . . . . 8 . . 9 . 8 . . . 
+        `,img`
+        . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
+        1 9 1 9 8 9 9 9 9 9 9 9 9 9 1 9 
+        1 . . 9 1 9 9 8 9 9 9 9 8 9 . . 
+        . 9 . 1 9 9 9 9 9 8 1 9 9 8 1 9 
+        . . . . 9 9 9 9 9 9 9 9 9 . 9 . 
+        9 1 . . 9 8 9 9 9 9 9 9 9 . . 1 
+        . 9 . . 9 1 9 1 9 9 9 9 9 . . 9 
+        . . . . 9 9 9 9 9 8 1 9 9 . . . 
+        . . . . 9 9 9 9 9 9 9 9 9 . . . 
+        . . . . 1 1 9 9 9 9 9 9 1 . . . 
+        . . . . . 9 9 8 9 9 9 9 1 . . . 
+        . . . . . 9 8 9 9 9 9 8 . . . . 
+        . . . . . 9 1 9 9 9 9 9 . . . . 
+        . . . . . 8 9 9 9 1 9 . . . . . 
+        . . . . . 8 . 9 9 9 . . . . . . 
+        . . . . . 8 . . 9 . 8 . . . . . 
+        `,img`
+        9 9 9 9 9 8 9 9 9 9 9 1 . . . . 
+        9 8 9 9 9 9 9 9 9 9 9 1 9 . . . 
+        9 1 9 9 8 9 9 9 9 8 9 . . . . . 
+        1 9 9 9 9 9 8 1 9 9 8 1 9 . . . 
+        . 9 9 9 9 9 9 9 9 9 . 9 . . . . 
+        . 9 8 9 9 9 9 9 9 9 . . 1 . . . 
+        . 9 1 9 1 9 9 9 9 9 . . 9 . . . 
+        . 9 9 9 9 9 8 1 9 9 . . . . . . 
+        . 9 9 9 9 9 9 9 9 9 . . . . . . 
+        . 1 1 9 9 9 9 9 9 1 . . . . . . 
+        . . 9 9 8 9 9 9 9 1 . . . . . . 
+        . . 9 8 9 9 9 9 8 . . . . . . . 
+        . . 9 1 9 9 9 9 9 . . . . . . . 
+        . . 8 9 9 9 1 9 . . . . . . . . 
+        . . 8 . 9 9 9 . . . . . . . . . 
+        . . 8 . . 9 . 8 . . . . . . . . 
+        `,img`
+        . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
+        1 9 1 9 8 9 9 9 9 9 9 9 9 9 1 9 
+        1 . . 9 1 9 9 8 9 9 9 9 8 9 . . 
+        . 9 . 1 9 9 9 9 9 8 1 9 9 8 1 9 
+        . . . . 9 9 9 9 9 9 9 9 9 . 9 . 
+        9 1 . . 9 8 9 9 9 9 9 9 9 . . 1 
+        . 9 . . 9 1 9 1 9 9 9 9 9 . . 9 
+        . . . . 9 9 9 9 9 8 1 9 9 . . . 
+        . . . . 9 9 9 9 9 9 9 9 9 . . . 
+        . . . . 1 1 9 9 9 9 9 9 1 . . . 
+        . . . . . 9 9 8 9 9 9 9 1 . . . 
+        . . . . . 9 8 9 9 9 9 8 . . . . 
+        . . . . . 9 1 9 9 9 9 9 . . . . 
+        . . . . . 8 9 9 9 1 9 . . . . . 
+        . . . . . 8 . 9 9 9 . . . . . . 
+        . . . . . 8 . . 9 . 8 . . . . . 
+        `,img`
+        . . . . 1 9 9 9 9 9 8 9 9 9 9 9 
+        . . 1 9 1 9 8 9 9 9 9 9 9 9 9 9 
+        . . 1 . . 9 1 9 9 8 9 9 9 9 8 9 
+        . . . 9 . 1 9 9 9 9 9 8 1 9 9 8 
+        . . . . . . 9 9 9 9 9 9 9 9 9 . 
+        . . 9 1 . . 9 8 9 9 9 9 9 9 9 . 
+        . . . 9 . . 9 1 9 1 9 9 9 9 9 . 
+        . . . . . . 9 9 9 9 9 8 1 9 9 . 
+        . . . . . . 9 9 9 9 9 9 9 9 9 . 
+        . . . . . . 1 1 9 9 9 9 9 9 1 . 
+        . . . . . . . 9 9 8 9 9 9 9 1 . 
+        . . . . . . . 9 8 9 9 9 9 8 . . 
+        . . . . . . . 9 1 9 9 9 9 9 . . 
+        . . . . . . . 8 9 9 9 1 9 . . . 
+        . . . . . . . 8 . 9 9 9 . . . . 
+        . . . . . . . 8 . . 9 . 8 . . . 
+        `,img`
+        . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
+        1 9 1 9 8 9 9 9 9 9 9 9 9 9 1 9 
+        1 . . 9 1 9 9 8 9 9 9 9 8 9 . . 
+        . 9 . 1 9 9 9 9 9 8 1 9 9 8 1 9 
+        . . . . 9 9 9 9 9 9 9 9 9 . 9 . 
+        9 1 . . 9 8 9 9 9 9 9 9 9 . . 1 
+        . 9 . . 9 1 9 1 9 9 9 9 9 . . 9 
+        . . . . 9 9 9 9 9 8 1 9 9 . . . 
+        . . . . 9 9 9 9 9 9 9 9 9 . . . 
+        . . . . 1 1 9 9 9 9 9 9 1 . . . 
+        . . . . . 9 9 8 9 9 9 9 1 . . . 
+        . . . . . 9 8 9 9 9 9 8 . . . . 
+        . . . . . 9 1 9 9 9 9 9 . . . . 
+        . . . . . 8 9 9 9 1 9 . . . . . 
+        . . . . . 8 . 9 9 9 . . . . . . 
+        . . . . . 8 . . 9 . 8 . . . . . 
+        `,img`
+        9 9 9 9 9 8 9 9 9 9 9 1 . . . . 
+        9 8 9 9 9 9 9 9 9 9 9 1 9 . . . 
+        9 1 9 9 8 9 9 9 9 8 9 . . . . . 
+        1 9 9 9 9 9 8 1 9 9 8 1 9 . . . 
+        . 9 9 9 9 9 9 9 9 9 . 9 . . . . 
+        . 9 8 9 9 9 9 9 9 9 . . 1 . . . 
+        . 9 1 9 1 9 9 9 9 9 . . 9 . . . 
+        . 9 9 9 9 9 8 1 9 9 . . . . . . 
+        . 9 9 9 9 9 9 9 9 9 . . . . . . 
+        . 1 1 9 9 9 9 9 9 1 . . . . . . 
+        . . 9 9 8 9 9 9 9 1 . . . . . . 
+        . . 9 8 9 9 9 9 8 . . . . . . . 
+        . . 9 1 9 9 9 9 9 . . . . . . . 
+        . . 8 9 9 9 1 9 . . . . . . . . 
+        . . 8 . 9 9 9 . . . . . . . . . 
+        . . 8 . . 9 . 8 . . . . . . . . 
+        `,img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `],
+    100,
+    false
+    )
 })
