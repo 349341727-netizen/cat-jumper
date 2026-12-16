@@ -806,13 +806,13 @@ function startLevel () {
         game.gameOver(true)
     }
     tiles.placeOnRandomTile(Hops_and_Paw, assets.tile`tile6`)
-    for (let value of tiles.getTilesByType(assets.tile`tile6`)) {
-        tiles.setTileAt(value, assets.tile`transparency16`)
+    for (let value2 of tiles.getTilesByType(assets.tile`tile6`)) {
+        tiles.setTileAt(value2, assets.tile`transparency16`)
     }
     scene.cameraFollowSprite(Hops_and_Paw)
     info.setLife(5)
-    for (let value2 of sprites.allOfKind(SpriteKind.Enemy)) {
-        value2.destroy()
+    for (let value22 of sprites.allOfKind(SpriteKind.Enemy)) {
+        value22.destroy()
     }
     for (let value3 of sprites.allOfKind(SpriteKind.Coin)) {
         value3.destroy()
