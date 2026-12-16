@@ -766,7 +766,7 @@ function startLevel () {
         game.gameOver(true)
     }
     tiles.placeOnRandomTile(Hops_and_Paw, assets.tile`tile6`)
-    for (let value of tiles.getTilesByType(assets.tile`transparency16`)) {
+    for (let value of tiles.getTilesByType(assets.tile`tile6`)) {
         tiles.setTileAt(value, assets.tile`transparency16`)
     }
     scene.cameraFollowSprite(Hops_and_Paw)
