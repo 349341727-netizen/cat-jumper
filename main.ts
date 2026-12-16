@@ -9,10 +9,9 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Coin, function (sprite, otherSpr
     if (6 < ammo) {
         ammo = 6
     } else {
-        let mySprite2: Sprite = null
         ammo += 1
         if (1 == ammo) {
-            mySprite2.setImage(img`
+            Ammoclip.setImage(img`
                 f f f f f f f f f f f f f f f f 
                 f f 2 1 f f f . . f f f . . f f 
                 f 1 f f 2 f . f f . f . f f . f 
@@ -31,7 +30,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Coin, function (sprite, otherSpr
                 . . . . . . . . . . . . . . . . 
                 `)
         } else if (2 == ammo) {
-            mySprite2.setImage(img`
+            Ammoclip.setImage(img`
                 f f f f f f f f f f f f f f f f 
                 f f 2 1 f f f 2 1 f f f . . f f 
                 f 1 f f 2 f 1 f f 2 f . f f . f 
@@ -50,7 +49,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Coin, function (sprite, otherSpr
                 . . . . . . . . . . . . . . . . 
                 `)
         } else if (3 == ammo) {
-            mySprite2.setImage(img`
+            Ammoclip.setImage(img`
                 f f f f f f f f f f f f f f f f 
                 f f 2 1 f f f 2 1 f f f 2 1 f f 
                 f 1 f f 2 f 1 f f 2 f 1 f f 2 f 
@@ -69,7 +68,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Coin, function (sprite, otherSpr
                 . . . . . . . . . . . . . . . . 
                 `)
         } else if (4 == ammo) {
-            mySprite2.setImage(img`
+            Ammoclip.setImage(img`
                 f f f f f f f f f f f f f f f f 
                 f f 2 1 f f f 2 1 f f f 2 1 f f 
                 f 1 f f 2 f 1 f f 2 f 1 f f 2 f 
@@ -88,7 +87,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Coin, function (sprite, otherSpr
                 . . . . . . . . . . . . . . . . 
                 `)
         } else if (5 == ammo) {
-            mySprite2.setImage(img`
+            Ammoclip.setImage(img`
                 f f f f f f f f f f f f f f f f 
                 f f 2 1 f f f 2 1 f f f 2 1 f f 
                 f 1 f f 2 f 1 f f 2 f 1 f f 2 f 
@@ -107,7 +106,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Coin, function (sprite, otherSpr
                 . . . . . . . . . . . . . . . . 
                 `)
         } else if (6 == ammo) {
-            mySprite2.setImage(img`
+            Ammoclip.setImage(img`
                 f f f f f f f f f f f f f f f f 
                 f f 2 1 f f f 2 1 f f f 2 1 f f 
                 f 1 f f 2 f 1 f f 2 f 1 f f 2 f 
@@ -126,7 +125,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Coin, function (sprite, otherSpr
                 . . . . . . . . . . . . . . . . 
                 `)
         } else if (0 == ammo) {
-            mySprite2.setImage(img`
+            Ammoclip.setImage(img`
                 f f f f f f f f f f f f f f f f 
                 f f . . f f f . . f f f . . f f 
                 f . f f . f . f f . f . f f . f 
