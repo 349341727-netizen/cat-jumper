@@ -315,7 +315,48 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`tile2`, function (sprite, loc
     startLevel()
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Flower, function (sprite, otherSprite) {
-    otherSprite.destroy()
+    animation.runImageAnimation(
+    otherSprite,
+    [img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . 2 2 . . . 
+        . . . . . . . . . . . 2 2 7 7 7 
+        5 . . . . . . . . 5 . 2 2 7 7 7 
+        . 5 . . 5 . . . 5 . . 2 2 7 7 7 
+        . 5 . . 5 . . . 5 . . 7 2 7 7 . 
+        . 5 . . 5 . . . 5 . . 7 7 7 . . 
+        2 2 2 7 2 2 7 2 2 2 . 7 7 7 . . 
+        2 2 7 7 2 2 7 7 2 2 . 7 2 7 7 . 
+        2 2 7 2 2 2 2 7 2 2 . 2 2 7 7 7 
+        2 2 7 2 2 2 2 7 2 2 . 2 2 7 7 7 
+        2 2 7 2 2 2 2 7 2 2 . 2 2 7 7 7 
+        2 2 7 2 2 2 2 7 2 2 . 2 2 . . . 
+        2 7 7 2 2 2 2 7 7 2 . . . . . . 
+        `,img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        `],
+    500,
+    false
+    )
+    pause(500)
+    sprites.destroy(otherSprite)
     bee = sprites.create(img`
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
@@ -339,42 +380,50 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Flower, function (sprite, otherS
     [img`
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
+        . . . f . . . . . . . . f . . f 
+        . . . . . . . . . . . . . . . f 
+        f . . . . . . . . . . . . . f f 
+        f . . . . . . . . . . . . . f . 
+        f . . . . . . . . . . . . . f . 
+        f . . . . . . . . . . . . f f . 
+        f f . . . . . . . . . . . f . . 
+        . f . . . . . . . . . . f . . . 
+        . f f . . . . . . . . f . . . . 
+        . . f . . . . . . . f . . . . . 
+        . . . f f . . f f f . . . . . . 
+        . . . . f f f f . . . . . . . . 
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . f f f f f f f . . . . . 
-        . . . f 1 1 1 f 1 1 1 f . . . . 
-        . . . f 1 1 1 f 1 1 1 f . . . . 
-        . . . . . 1 1 1 1 1 . . . . . . 
-        . . . . f f f f f f f . . . . . 
-        . . . f 5 5 5 f 5 5 5 f . . . . 
-        . . . f f 5 5 f 5 5 f f . . . . 
-        . . . f 5 5 5 f 5 5 5 f . . . . 
-        . . . . f f f f f f f . . . . . 
         `,img`
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
         . . . . . . . . . . . . . . . . 
+        . f . . . . . . . . . . . . . . 
+        . f . . f . . . . . . . . . . . 
+        . f f . . . . . . . . . f . . . 
+        . . f . . . . . . . . . . . . . 
+        . . f f . . . . . . . . . . f f 
+        . . . f f . . . . . . . . . . f 
+        . . . . f . . . . . . . . . f f 
+        . . . . . f . . . . . . . . f . 
+        . . . . . . f f . . . . . f f . 
+        . . . . . . . f f f . . . f . . 
+        . . . . . . . . . f f f f f . . 
         . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . f f f f f f f . . . . . 
-        . . . f 5 5 5 f 5 5 5 f . . . . 
-        . . . f f 5 5 f 5 5 f f . . . . 
-        . . . f 5 5 5 f 5 5 5 f . . . . 
-        . . . . f f f f f f f . . . . . 
         `],
     100,
     true
     )
-    bee.setPosition(Hops_and_Paw.x + 80, Hops_and_Paw.y - 80)
+    bee.setPosition(otherSprite.x + 0, otherSprite.y - 10)
+    bee.setStayInScreen(true)
+    bee.setBounceOnWall(true)
+    animation.runMovementAnimation(
+    bee,
+    animation.animationPresets(animation.easeUp),
+    2000,
+    false
+    )
     bee.follow(Hops_and_Paw, 50)
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Fireball, function (sprite, otherSprite) {
