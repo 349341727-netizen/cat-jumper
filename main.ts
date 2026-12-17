@@ -1415,7 +1415,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Flower, function (sprite, otherS
     animation.runMovementAnimation(
     evilelf,
     animation.animationPresets(animation.easeUp),
-    500,
+    1000,
     false
     )
     evilelf.follow(Hops_and_Paw, 50)
