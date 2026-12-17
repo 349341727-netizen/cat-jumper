@@ -1433,7 +1433,7 @@ function startLevel () {
     } else if (current_level == 2) {
         tiles.setTilemap(tilemap`level1`)
     } else if (current_level == 3) {
-        tiles.setTilemap(tilemap`level1`)
+        tiles.setTilemap(tilemap`level0`)
         grinch = sprites.create(img`
             ..............................
             ..............................
@@ -1466,11 +1466,15 @@ function startLevel () {
             .......f7777777f...f7777777f..
             .......fffffffff...fffffffff..
             `, SpriteKind.Boss)
-        grinch.changeScale(3, ScaleAnchor.Middle)
+        grinch.setFlag(SpriteFlag.StayInScreen, true)
+        grinch.setFlag(SpriteFlag.BounceOnWall, true)
+        grinch.z = -1
         tiles.placeOnRandomTile(grinch, assets.tile`myTile0`)
         for (let value of tiles.getTilesByType(assets.tile`myTile0`)) {
             tiles.setTileAt(value, assets.tile`tile0`)
         }
+        grinch.changeScale(3, ScaleAnchor.Middle)
+        grinch.setFlag(SpriteFlag.GhostThroughWalls, true)
         bosshealth = sprites.create(img`
             ............22222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222............
             ............22222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222............
@@ -2096,10 +2100,11 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSp
         info.changeLifeBy(-1)
     }
 })
+let elf: Sprite = null
 let iciclespawn: Sprite = null
 let icicle: Sprite = null
 let presentprojectile: Sprite = null
-let Supercane: Sprite = null
+let Supercane2: Sprite = null
 let fireball: Sprite = null
 let flower: Sprite = null
 let evilelf: Sprite = null
@@ -2386,121 +2391,42 @@ game.onUpdate(function () {
         Hops_and_Paw.setImage(Hops_and_Paw.image)
     }
 })
-game.onUpdateInterval(1500, function () {
+// Bounce off the screen edges
+game.onUpdate(function () {
     if (current_level == 3) {
-        if (grinch.y > 130) {
-            if (projectilecount == 6) {
-                Supercane = sprites.createProjectileFromSprite(assets.image`claw`, grinch, -40, 0)
-                Supercanecount = 1
-                projectilecount = 0
-            } else {
-                presentprojectile = sprites.createProjectileFromSprite(img`
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . 7 7 . . . . . . 7 7 . . . 
-                    . . . 7 7 7 . . . . 7 7 7 . . . 
-                    . . . 7 7 7 7 . . 7 7 7 7 . . . 
-                    . . . 7 7 7 7 7 7 7 7 7 7 . . . 
-                    . . 2 2 2 2 2 7 7 2 2 2 2 2 . . 
-                    . . 2 2 2 2 7 7 7 7 2 2 2 2 . . 
-                    . . . 2 2 2 7 2 2 7 2 2 2 . . . 
-                    . . . 2 2 7 7 2 2 7 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 7 7 2 2 2 2 7 7 2 . . . 
-                    `, grinch, -40, 0)
-                projectilecount += 1
-            }
-            grinch.setVelocity(0, -10)
-        } else if (grinch.y < 130) {
-            if (projectilecount == 6) {
-                Supercane = sprites.createProjectileFromSprite(assets.image`claw`, grinch, -40, 0)
-                Supercanecount = 1
-                projectilecount = 0
-            } else {
-                presentprojectile = sprites.createProjectileFromSprite(img`
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . 7 7 . . . . . . 7 7 . . . 
-                    . . . 7 7 7 . . . . 7 7 7 . . . 
-                    . . . 7 7 7 7 . . 7 7 7 7 . . . 
-                    . . . 7 7 7 7 7 7 7 7 7 7 . . . 
-                    . . 2 2 2 2 2 7 7 2 2 2 2 2 . . 
-                    . . 2 2 2 2 7 7 7 7 2 2 2 2 . . 
-                    . . . 2 2 2 7 2 2 7 2 2 2 . . . 
-                    . . . 2 2 7 7 2 2 7 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 7 7 2 2 2 2 7 7 2 . . . 
-                    `, grinch, -40, 0)
-                projectilecount += 1
-            }
-            grinch.setVelocity(0, 10)
+        if (grinch.x >= 120) {
+            grinch.setVelocity(-10, 10)
+        } else if (grinch.x <= 0) {
+            grinch.setVelocity(10, 10)
         }
     }
 })
 game.onUpdateInterval(1500, function () {
     if (current_level == 3) {
-        if (grinch.y > 130) {
-            if (projectilecount == 6) {
-                Supercane = sprites.createProjectileFromSprite(assets.image`claw`, grinch, -40, 0)
-                Supercanecount = 1
-                projectilecount = 0
-            } else {
-                presentprojectile = sprites.createProjectileFromSprite(img`
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . 7 7 . . . . . . 7 7 . . . 
-                    . . . 7 7 7 . . . . 7 7 7 . . . 
-                    . . . 7 7 7 7 . . 7 7 7 7 . . . 
-                    . . . 7 7 7 7 7 7 7 7 7 7 . . . 
-                    . . 2 2 2 2 2 7 7 2 2 2 2 2 . . 
-                    . . 2 2 2 2 7 7 7 7 2 2 2 2 . . 
-                    . . . 2 2 2 7 2 2 7 2 2 2 . . . 
-                    . . . 2 2 7 7 2 2 7 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 7 7 2 2 2 2 7 7 2 . . . 
-                    `, grinch, -40, 0)
-                projectilecount += 1
-            }
-            grinch.setVelocity(0, -10)
-        } else if (grinch.y < 130) {
-            if (projectilecount == 6) {
-                Supercane = sprites.createProjectileFromSprite(assets.image`claw`, grinch, -40, 0)
-                Supercanecount = 1
-                projectilecount = 0
-            } else {
-                presentprojectile = sprites.createProjectileFromSprite(img`
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . 7 7 . . . . . . 7 7 . . . 
-                    . . . 7 7 7 . . . . 7 7 7 . . . 
-                    . . . 7 7 7 7 . . 7 7 7 7 . . . 
-                    . . . 7 7 7 7 7 7 7 7 7 7 . . . 
-                    . . 2 2 2 2 2 7 7 2 2 2 2 2 . . 
-                    . . 2 2 2 2 7 7 7 7 2 2 2 2 . . 
-                    . . . 2 2 2 7 2 2 7 2 2 2 . . . 
-                    . . . 2 2 7 7 2 2 7 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 7 7 2 2 2 2 7 7 2 . . . 
-                    `, grinch, -40, 0)
-                projectilecount += 1
-            }
-            grinch.setVelocity(0, 10)
+        if (projectilecount == 6) {
+            Supercane2 = sprites.createProjectileFromSprite(assets.image`claw`, grinch, 0, 40)
+            Supercanecount = 1
+            projectilecount = 0
+        } else {
+            presentprojectile = sprites.createProjectileFromSprite(img`
+                . . . . . . . . . . . . . . . . 
+                . . . . . . . . . . . . . . . . 
+                . . . . . . . . . . . . . . . . 
+                . . . 7 7 . . . . . . 7 7 . . . 
+                . . . 7 7 7 . . . . 7 7 7 . . . 
+                . . . 7 7 7 7 . . 7 7 7 7 . . . 
+                . . . 7 7 7 7 7 7 7 7 7 7 . . . 
+                . . 2 2 2 2 2 7 7 2 2 2 2 2 . . 
+                . . 2 2 2 2 7 7 7 7 2 2 2 2 . . 
+                . . . 2 2 2 7 2 2 7 2 2 2 . . . 
+                . . . 2 2 7 7 2 2 7 7 2 2 . . . 
+                . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+                . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+                . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+                . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+                . . . 2 7 7 2 2 2 2 7 7 2 . . . 
+                `, grinch, 0, 40)
+            projectilecount += 1
         }
     }
 })
@@ -2914,5 +2840,76 @@ game.onUpdateInterval(3000, function () {
         100,
         false
         )
+    }
+})
+game.onUpdateInterval(10000, function () {
+    if (current_level == 3) {
+        elf = sprites.create(img`
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            `, SpriteKind.Enemy)
+        animation.runImageAnimation(
+        elf,
+        [img`
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . f . . . . . . . . f . . f 
+            . . . . . . . . . . . . . . . f 
+            f . . . . . . . . . . . . . f f 
+            f . . . . . . . . . . . . . f . 
+            f . . . . . . . . . . . . . f . 
+            f . . . . . . . . . . . . f f . 
+            f f . . . . . . . . . . . f . . 
+            . f . . . . . . . . . . f . . . 
+            . f f . . . . . . . . f . . . . 
+            . . f . . . . . . . f . . . . . 
+            . . . f f . . f f f . . . . . . 
+            . . . . f f f f . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            `,img`
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . f . . . . . . . . . . . . . . 
+            . f . . f . . . . . . . . . . . 
+            . f f . . . . . . . . . f . . . 
+            . . f . . . . . . . . . . . . . 
+            . . f f . . . . . . . . . . f f 
+            . . . f f . . . . . . . . . . f 
+            . . . . f . . . . . . . . . f f 
+            . . . . . f . . . . . . . . f . 
+            . . . . . . f f . . . . . f f . 
+            . . . . . . . f f f . . . f . . 
+            . . . . . . . . . f f f f f . . 
+            . . . . . . . . . . . . . . . . 
+            `],
+        100,
+        true
+        )
+        elf.setPosition(grinch.x + 0, grinch.y - 10)
+        elf.setStayInScreen(true)
+        animation.runMovementAnimation(
+        elf,
+        animation.animationPresets(animation.easeUp),
+        2000,
+        false
+        )
+        elf.follow(Hops_and_Paw, 50)
     }
 })
