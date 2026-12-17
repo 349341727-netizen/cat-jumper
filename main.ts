@@ -1435,7 +1435,7 @@ function startLevel () {
     } else if (current_level == 1) {
         tiles.setTilemap(tilemap`level2`)
     } else if (current_level == 2) {
-        tiles.setTilemap(tilemap`level1`)
+        tiles.setCurrentTilemap(tilemap`level7`)
     } else if (current_level == 3) {
         tiles.setTilemap(tilemap`level1`)
         grinch = sprites.create(img`
@@ -2576,7 +2576,7 @@ game.onUpdateInterval(3000, function () {
             . . . . . 8 . . 9 . 8 . . . . . 
             `, SpriteKind.Food)
         iciclespawn.setFlag(SpriteFlag.AutoDestroy, true)
-        iciclespawn.setPosition(randint(0, 120), Hops_and_Paw.y - 45)
+        iciclespawn.setPosition(randint(0, 160), Hops_and_Paw.y - 45)
         animation.runImageAnimation(
         iciclespawn,
         [img`
