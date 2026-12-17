@@ -1,4 +1,4 @@
-namespace SpriteKind {
+anamespace SpriteKind {
     export const Coin = SpriteKind.create()
     export const Flower = SpriteKind.create()
     export const Fireball = SpriteKind.create()
