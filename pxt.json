@@ -1,5 +1,5 @@
 {
-    "name": "Allen's cat jumper - Copy - Copy - Copy",
+    "name": "Allen's cat jumper - Copy - Copy - Copy - Copy",
     "description": "",
     "dependencies": {
         "device": "*",
@@ -7,7 +7,6 @@
     },
     "files": [
         "main.blocks",
-        "main.ts",
         "README.md",
         "assets.json",
         "tilemap.g.jres",
