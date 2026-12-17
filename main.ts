@@ -1031,6 +1031,10 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         Hops_and_Paw.vy = -150
     }
 })
+scene.onOverlapTile(SpriteKind.Player, assets.tile`tile3`, function (sprite, location) {
+    game.gameOver(false)
+    game.setGameOverEffect(false, effects.melt)
+})
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Projectile, function (sprite, otherSprite) {
     if (projectilecount == 6) {
         Supercanecount = 1
