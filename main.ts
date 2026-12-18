@@ -1624,6 +1624,8 @@ function startLevel () {
         game.gameOver(true)
     }
     tiles.placeOnRandomTile(Hops_and_Paw, assets.tile`tile6`)
+    for (let value of tiles.getTilesByType(assets.tile`transparency16`)) {
+        tiles.setTileAt(value, assets.tile`transparency16`)
     for (let value2 of tiles.getTilesByType(assets.tile`tile6`)) {
         tiles.setTileAt(value2, assets.tile`transparency16`)
     }
@@ -2106,6 +2108,9 @@ let presentprojectile: Sprite = null
 let Supercane: Sprite = null
 let fireball: Sprite = null
 let flower: Sprite = null
+let bee: Sprite = null
+let Candycane: Sprite = null
+let ammo = 0
 let evilelf: Sprite = null
 let Supercanecount = 0
 let projectilecount = 0
@@ -2281,6 +2286,7 @@ Ammoclip = sprites.create(img`
     `, SpriteKind.counter)
 Ammoclip.setPosition(9, 20)
 Ammoclip.setFlag(SpriteFlag.RelativeToCamera, true)
+let strikes = 0
 strikes = 0
 startLevel()
 startLevel()
