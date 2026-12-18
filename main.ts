@@ -6,6 +6,8 @@ namespace SpriteKind {
     export const counter = SpriteKind.create()
     export const Boss = SpriteKind.create()
     export const Healthbar = SpriteKind.create()
+    export const Icicle = SpriteKind.create()
+    export const Warning = SpriteKind.create()
 }
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Coin, function (sprite, otherSprite) {
     if (6 < ammo) {
@@ -1029,20 +1031,6 @@ sprites.onOverlap(SpriteKind.weapon, SpriteKind.Boss, function (sprite, otherSpr
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (Hops_and_Paw.vy == 0) {
         Hops_and_Paw.vy = -150
-    }
-})
-sprites.onOverlap(SpriteKind.Player, SpriteKind.Projectile, function (sprite, otherSprite) {
-    if (projectilecount == 6) {
-        Supercanecount = 1
-    }
-    if (Supercanecount == 1) {
-        Supercanecount = 0
-        info.changeLifeBy(1)
-        ammo += 1
-        otherSprite.destroy()
-    } else {
-        info.changeLifeBy(-2)
-        otherSprite.destroy()
     }
 })
 scene.onOverlapTile(SpriteKind.Player, assets.tile`tile2`, function (sprite, location) {
@@ -2099,12 +2087,12 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSp
 let iciclespawn: Sprite = null
 let icicle: Sprite = null
 let presentprojectile: Sprite = null
+let Supercanecount = 0
 let Supercane: Sprite = null
+let projectilecount = 0
 let fireball: Sprite = null
 let flower: Sprite = null
 let evilelf: Sprite = null
-let Supercanecount = 0
-let projectilecount = 0
 let grinch: Sprite = null
 let bosshealth: Sprite = null
 let Candycane: Sprite = null
@@ -2504,30 +2492,7 @@ game.onUpdateInterval(1500, function () {
         }
     }
 })
-game.onUpdateInterval(3350, function () {
-    if (current_level == 3) {
-        icicle = sprites.createProjectileFromSprite(img`
-            . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
-            1 9 1 9 8 9 9 9 9 9 9 9 9 9 1 9 
-            1 . . 9 1 9 9 8 9 9 9 9 8 9 . . 
-            . 9 . 1 9 9 9 9 9 8 1 9 9 8 1 9 
-            . . . . 9 9 9 9 9 9 9 9 9 . 9 . 
-            9 1 . . 9 8 9 9 9 9 9 9 9 . . 1 
-            . 9 . . 9 1 9 1 9 9 9 9 9 . . 9 
-            . . . . 9 9 9 9 9 8 1 9 9 . . . 
-            . . . . 9 9 9 9 9 9 9 9 9 . . . 
-            . . . . 1 1 9 9 9 9 9 9 1 . . . 
-            . . . . . 9 9 8 9 9 9 9 1 . . . 
-            . . . . . 9 8 9 9 9 9 8 . . . . 
-            . . . . . 9 1 9 9 9 9 9 . . . . 
-            . . . . . 8 9 9 9 1 9 . . . . . 
-            . . . . . 8 . 9 9 9 . . . . . . 
-            . . . . . 8 . . 9 . 8 . . . . . 
-            `, iciclespawn, 0, 50)
-        icicle.ay = 5
-    }
-})
-game.onUpdateInterval(3350, function () {
+game.onUpdateInterval(3000, function () {
     if (current_level == 3) {
         icicle = sprites.createProjectileFromSprite(img`
             . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
@@ -2914,5 +2879,28 @@ game.onUpdateInterval(3000, function () {
         100,
         false
         )
+    }
+})
+game.onUpdateInterval(3000, function () {
+    if (current_level == 3) {
+        icicle = sprites.createProjectileFromSprite(img`
+            . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
+            1 9 1 9 8 9 9 9 9 9 9 9 9 9 1 9 
+            1 . . 9 1 9 9 8 9 9 9 9 8 9 . . 
+            . 9 . 1 9 9 9 9 9 8 1 9 9 8 1 9 
+            . . . . 9 9 9 9 9 9 9 9 9 . 9 . 
+            9 1 . . 9 8 9 9 9 9 9 9 9 . . 1 
+            . 9 . . 9 1 9 1 9 9 9 9 9 . . 9 
+            . . . . 9 9 9 9 9 8 1 9 9 . . . 
+            . . . . 9 9 9 9 9 9 9 9 9 . . . 
+            . . . . 1 1 9 9 9 9 9 9 1 . . . 
+            . . . . . 9 9 8 9 9 9 9 1 . . . 
+            . . . . . 9 8 9 9 9 9 8 . . . . 
+            . . . . . 9 1 9 9 9 9 9 . . . . 
+            . . . . . 8 9 9 9 1 9 . . . . . 
+            . . . . . 8 . 9 9 9 . . . . . . 
+            . . . . . 8 . . 9 . 8 . . . . . 
+            `, iciclespawn, 0, 50)
+        icicle.ay = 5
     }
 })
