@@ -1,4 +1,4 @@
-anamespace SpriteKind {
+namespace SpriteKind {
     export const Coin = SpriteKind.create()
     export const Flower = SpriteKind.create()
     export const Fireball = SpriteKind.create()
@@ -1031,10 +1031,6 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         Hops_and_Paw.vy = -150
     }
 })
-scene.onOverlapTile(SpriteKind.Player, assets.tile`tile3`, function (sprite, location) {
-    game.gameOver(false)
-    game.setGameOverEffect(false, effects.melt)
-})
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Projectile, function (sprite, otherSprite) {
     if (projectilecount == 6) {
         Supercanecount = 1
@@ -1048,10 +1044,6 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Projectile, function (sprite, ot
         info.changeLifeBy(-2)
         otherSprite.destroy()
     }
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`tile2`, function (sprite, location) {
-    current_level += 1
-    startLevel()
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Flower, function (sprite, otherSprite) {
     animation.runImageAnimation(
@@ -1429,14 +1421,18 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Fireball, function (sprite, othe
     info.changeLifeBy(-2)
     otherSprite.destroy()
 })
+scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sprite, location) {
+    game.gameOver(false)
+    game.setGameOverEffect(false, effects.melt)
+})
 function startLevel () {
-    if (current_level == 0) {
+    if (current_level == 3) {
         tiles.setTilemap(tilemap`level3`)
     } else if (current_level == 1) {
         tiles.setTilemap(tilemap`level2`)
     } else if (current_level == 2) {
-        tiles.setCurrentTilemap(tilemap`level7`)
-    } else if (current_level == 3) {
+        tiles.setCurrentTilemap(tilemap`level1`)
+    } else if (current_level == 0) {
         tiles.setTilemap(tilemap`level1`)
         grinch = sprites.create(img`
             ..............................
@@ -1471,9 +1467,9 @@ function startLevel () {
             .......fffffffff...fffffffff..
             `, SpriteKind.Boss)
         grinch.changeScale(3, ScaleAnchor.Middle)
-        tiles.placeOnRandomTile(grinch, assets.tile`myTile0`)
-        for (let value of tiles.getTilesByType(assets.tile`myTile0`)) {
-            tiles.setTileAt(value, assets.tile`tile0`)
+        tiles.placeOnRandomTile(grinch, assets.tile`transparency16`)
+        for (let value of tiles.getTilesByType(assets.tile`transparency16`)) {
+            tiles.setTileAt(value, assets.tile`transparency16`)
         }
         bosshealth = sprites.create(img`
             ............22222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222............
@@ -1623,8 +1619,8 @@ function startLevel () {
     } else {
         game.gameOver(true)
     }
-    tiles.placeOnRandomTile(Hops_and_Paw, assets.tile`tile6`)
-    for (let value2 of tiles.getTilesByType(assets.tile`tile6`)) {
+    tiles.placeOnRandomTile(Hops_and_Paw, assets.tile`transparency16`)
+    for (let value2 of tiles.getTilesByType(assets.tile`transparency16`)) {
         tiles.setTileAt(value2, assets.tile`transparency16`)
     }
     scene.cameraFollowSprite(Hops_and_Paw)
@@ -1638,7 +1634,7 @@ function startLevel () {
     for (let value4 of sprites.allOfKind(SpriteKind.Flower)) {
         value4.destroy()
     }
-    for (let value5 of tiles.getTilesByType(assets.tile`tile4`)) {
+    for (let value5 of tiles.getTilesByType(assets.tile`transparency16`)) {
         flower = sprites.create(img`
             . . . . . . . . . . . . . . . . 
             . . . . . . . . . . . . . . . . 
@@ -2040,7 +2036,7 @@ function startLevel () {
         tiles.placeOnTile(flower, value5)
         tiles.setTileAt(value5, assets.tile`transparency16`)
     }
-    for (let value6 of tiles.getTilesByType(assets.tile`tile5`)) {
+    for (let value6 of tiles.getTilesByType(assets.tile`transparency16`)) {
         flower = sprites.create(img`
             . . . . . . . . . . . . . . . . 
             . . . . . . . . . . . . . . . . 
@@ -2062,7 +2058,7 @@ function startLevel () {
         tiles.placeOnTile(flower, value6)
         tiles.setTileAt(value6, assets.tile`transparency16`)
     }
-    for (let value7 of tiles.getTilesByType(assets.tile`tile5`)) {
+    for (let value7 of tiles.getTilesByType(assets.tile`transparency16`)) {
         fireball = sprites.create(img`
             . . . . . . . . . . . . . . . . 
             . . . . . . . . . . . . . . . . 
@@ -2103,7 +2099,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSp
 let iciclespawn: Sprite = null
 let icicle: Sprite = null
 let presentprojectile: Sprite = null
-let Supercane: Sprite = null
+let Supercane2: Sprite = null
 let fireball: Sprite = null
 let flower: Sprite = null
 let evilelf: Sprite = null
@@ -2284,6 +2280,16 @@ Ammoclip.setFlag(SpriteFlag.RelativeToCamera, true)
 strikes = 0
 startLevel()
 startLevel()
+// Bounce off the screen edges
+game.onUpdate(function () {
+    if (current_level == 0) {
+        if (grinch.x >= 120) {
+            grinch.setVelocity(-10, 10)
+        } else if (grinch.x <= 0) {
+            grinch.setVelocity(10, 10)
+        }
+    }
+})
 game.onUpdate(function () {
     if (Hops_and_Paw.vy < 0) {
         Hops_and_Paw.setImage(img`
@@ -2392,125 +2398,34 @@ game.onUpdate(function () {
     }
 })
 game.onUpdateInterval(1500, function () {
-    if (current_level == 3) {
-        if (grinch.y > 130) {
-            if (projectilecount == 6) {
-                Supercane = sprites.createProjectileFromSprite(assets.image`claw`, grinch, -40, 0)
-                Supercanecount = 1
-                projectilecount = 0
-            } else {
-                presentprojectile = sprites.createProjectileFromSprite(img`
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . 7 7 . . . . . . 7 7 . . . 
-                    . . . 7 7 7 . . . . 7 7 7 . . . 
-                    . . . 7 7 7 7 . . 7 7 7 7 . . . 
-                    . . . 7 7 7 7 7 7 7 7 7 7 . . . 
-                    . . 2 2 2 2 2 7 7 2 2 2 2 2 . . 
-                    . . 2 2 2 2 7 7 7 7 2 2 2 2 . . 
-                    . . . 2 2 2 7 2 2 7 2 2 2 . . . 
-                    . . . 2 2 7 7 2 2 7 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 7 7 2 2 2 2 7 7 2 . . . 
-                    `, grinch, -40, 0)
-                projectilecount += 1
-            }
-            grinch.setVelocity(0, -10)
-        } else if (grinch.y < 130) {
-            if (projectilecount == 6) {
-                Supercane = sprites.createProjectileFromSprite(assets.image`claw`, grinch, -40, 0)
-                Supercanecount = 1
-                projectilecount = 0
-            } else {
-                presentprojectile = sprites.createProjectileFromSprite(img`
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . 7 7 . . . . . . 7 7 . . . 
-                    . . . 7 7 7 . . . . 7 7 7 . . . 
-                    . . . 7 7 7 7 . . 7 7 7 7 . . . 
-                    . . . 7 7 7 7 7 7 7 7 7 7 . . . 
-                    . . 2 2 2 2 2 7 7 2 2 2 2 2 . . 
-                    . . 2 2 2 2 7 7 7 7 2 2 2 2 . . 
-                    . . . 2 2 2 7 2 2 7 2 2 2 . . . 
-                    . . . 2 2 7 7 2 2 7 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 7 7 2 2 2 2 7 7 2 . . . 
-                    `, grinch, -40, 0)
-                projectilecount += 1
-            }
-            grinch.setVelocity(0, 10)
-        }
-    }
-})
-game.onUpdateInterval(1500, function () {
-    if (current_level == 3) {
-        if (grinch.y > 130) {
-            if (projectilecount == 6) {
-                Supercane = sprites.createProjectileFromSprite(assets.image`claw`, grinch, -40, 0)
-                Supercanecount = 1
-                projectilecount = 0
-            } else {
-                presentprojectile = sprites.createProjectileFromSprite(img`
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . 7 7 . . . . . . 7 7 . . . 
-                    . . . 7 7 7 . . . . 7 7 7 . . . 
-                    . . . 7 7 7 7 . . 7 7 7 7 . . . 
-                    . . . 7 7 7 7 7 7 7 7 7 7 . . . 
-                    . . 2 2 2 2 2 7 7 2 2 2 2 2 . . 
-                    . . 2 2 2 2 7 7 7 7 2 2 2 2 . . 
-                    . . . 2 2 2 7 2 2 7 2 2 2 . . . 
-                    . . . 2 2 7 7 2 2 7 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 7 7 2 2 2 2 7 7 2 . . . 
-                    `, grinch, -40, 0)
-                projectilecount += 1
-            }
-            grinch.setVelocity(0, -10)
-        } else if (grinch.y < 130) {
-            if (projectilecount == 6) {
-                Supercane = sprites.createProjectileFromSprite(assets.image`claw`, grinch, -40, 0)
-                Supercanecount = 1
-                projectilecount = 0
-            } else {
-                presentprojectile = sprites.createProjectileFromSprite(img`
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . . . . . . . . . . . . . . 
-                    . . . 7 7 . . . . . . 7 7 . . . 
-                    . . . 7 7 7 . . . . 7 7 7 . . . 
-                    . . . 7 7 7 7 . . 7 7 7 7 . . . 
-                    . . . 7 7 7 7 7 7 7 7 7 7 . . . 
-                    . . 2 2 2 2 2 7 7 2 2 2 2 2 . . 
-                    . . 2 2 2 2 7 7 7 7 2 2 2 2 . . 
-                    . . . 2 2 2 7 2 2 7 2 2 2 . . . 
-                    . . . 2 2 7 7 2 2 7 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 2 7 2 2 2 2 7 2 2 . . . 
-                    . . . 2 7 7 2 2 2 2 7 7 2 . . . 
-                    `, grinch, -40, 0)
-                projectilecount += 1
-            }
-            grinch.setVelocity(0, 10)
-        }
+    if (projectilecount == 6) {
+        Supercane2 = sprites.createProjectileFromSprite(assets.image`claw`, grinch, 0, 40)
+        Supercanecount = 1
+        projectilecount = 0
+    } else {
+        presentprojectile = sprites.createProjectileFromSprite(img`
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . 7 7 . . . . . . 7 7 . . . 
+            . . . 7 7 7 . . . . 7 7 7 . . . 
+            . . . 7 7 7 7 . . 7 7 7 7 . . . 
+            . . . 7 7 7 7 7 7 7 7 7 7 . . . 
+            . . 2 2 2 2 2 7 7 2 2 2 2 2 . . 
+            . . 2 2 2 2 7 7 7 7 2 2 2 2 . . 
+            . . . 2 2 2 7 2 2 7 2 2 2 . . . 
+            . . . 2 2 7 7 2 2 7 7 2 2 . . . 
+            . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+            . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+            . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+            . . . 2 2 7 2 2 2 2 7 2 2 . . . 
+            . . . 2 7 7 2 2 2 2 7 7 2 . . . 
+            `, grinch, 0, 40)
+        projectilecount += 1
     }
 })
 game.onUpdateInterval(3350, function () {
-    if (current_level == 3) {
+    if (current_level == 0) {
         icicle = sprites.createProjectileFromSprite(img`
             . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
             1 9 1 9 8 9 9 9 9 9 9 9 9 9 1 9 
@@ -2533,7 +2448,7 @@ game.onUpdateInterval(3350, function () {
     }
 })
 game.onUpdateInterval(3350, function () {
-    if (current_level == 3) {
+    if (current_level == 0) {
         icicle = sprites.createProjectileFromSprite(img`
             . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
             1 9 1 9 8 9 9 9 9 9 9 9 9 9 1 9 
@@ -2556,7 +2471,7 @@ game.onUpdateInterval(3350, function () {
     }
 })
 game.onUpdateInterval(3000, function () {
-    if (current_level == 3) {
+    if (current_level == 0) {
         iciclespawn = sprites.create(img`
             . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
             1 9 1 9 8 9 9 9 9 9 9 9 9 9 1 9 
@@ -2739,7 +2654,7 @@ game.onUpdateInterval(3000, function () {
     }
 })
 game.onUpdateInterval(3000, function () {
-    if (current_level == 3) {
+    if (current_level == 0) {
         iciclespawn = sprites.create(img`
             . . 1 9 9 9 9 9 8 9 9 9 9 9 1 . 
             1 9 1 9 8 9 9 9 9 9 9 9 9 9 1 9 
